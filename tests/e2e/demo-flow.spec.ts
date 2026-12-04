@@ -54,6 +54,11 @@ test("local-project workflow leads source selection and examples stay explicit",
   await expect(page.getByText("does not upload files, run project code, or write to your repository")).toBeVisible();
   await expect(page.getByText("Safe simulation. No arbitrary code or network request is executed.")).toBeVisible();
 
+  const start = page.getByRole("link", { name: "Start a scan" });
+  await expect(start).toBeInViewport();
+  await start.click();
+  await expect(page.locator("#folder-button")).toBeInViewport();
+
   const boxes = await page.evaluate(() => {
     const box = (selector: string) => document.querySelector(selector)?.getBoundingClientRect();
     return {
@@ -69,17 +74,30 @@ test("local-project workflow leads source selection and examples stay explicit",
   expect(boxes.local ?? Number.POSITIVE_INFINITY).toBeLessThan(boxes.examples ?? Number.NEGATIVE_INFINITY);
 });
 
-test("primary folder action is usable from the initial viewport at 390 and 1440 pixels", async ({ page }) => {
+test("the hero leads with one primary action that reaches the folder action at 390 and 1440 pixels", async ({ page }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     await waitForReady(page);
-    await expect(page.locator("#folder-button")).toBeEnabled();
-    const box = await page.locator("#folder-button").boundingBox();
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();
+    const start = page.getByRole("link", { name: "Start a scan" });
+    const box = await start.boundingBox();
     expect(box).not.toBeNull();
-    expect(box?.y ?? Number.POSITIVE_INFINITY).toBeGreaterThanOrEqual(0);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
     expect((box?.y ?? Number.POSITIVE_INFINITY) + (box?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(900);
+    await expect(page.locator("#folder-button")).toBeEnabled();
+    await start.click();
+    await expect(page.locator("#folder-button")).toBeInViewport();
   }
+});
+
+test("the hero preview is a labelled example and stays out of the accessibility tree", async ({ page }) => {
+  await page.goto("/");
+  await waitForReady(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(page.locator(".hero-caption")).toContainText("Example only");
+  await expect(page.locator(".hero-preview-frame")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.getByRole("button", { name: /GRAVE-001/ })).toHaveCount(0);
 });
 
 test("demo flow preserves evidence, replay, patch, verification, export, and reset", async ({ page }) => {

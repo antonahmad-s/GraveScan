@@ -6,6 +6,7 @@ Calm security evidence workbench with a clean editorial interface, a strong evid
 - The owner's tombstone logo stays the brand mark and a small scanning aperture beside the intro. It never competes with the headline or the primary action.
 - One focal surface: the case file. The findings queue sits beside it on wide screens without a card of its own. Avoid making every region an equal card.
 - One primary button per stage: the folder picker first, then the selected source's scan, then replay, patch proposal, and isolated apply in order.
+- Hero first: the page opens on a centered headline, one primary link ("Start a scan"), and a cropped example of a real case file from the `unsafe-mcp` fixture (GRAVE-001), lit by a static warm-stone beam. The workbench follows below it, and the folder picker is the first primary button inside the workbench. The preview uses real fixture text only, is labelled "Example only", stays out of the accessibility tree, and the glow never animates.
 - Choosing a folder only loads it. The visitor starts the scan with "Scan current project". Pasted `mcp.json` scans at once because its button says so.
 - Large rounded display type for the headline, section titles, case title, and counts. System sans for interface text. Monospace only for evidence, diffs, pasted config, and machine identifiers.
 - Identity motif: the numbered Scan, Replay, Patch, Verify trail. Each stage names its state in text and marks it with a shape.
