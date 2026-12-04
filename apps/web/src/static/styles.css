@@ -376,13 +376,16 @@ body:has(#workbench[aria-busy="true"]) .status-line::before { background: var(--
   .source-actions { display: flex; flex-wrap: wrap; }
   .source-actions button { min-width: 11rem; }
 }
+@media (max-width: 419px) {
+  .process { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 599px) {
   .status-line { order: 3; flex-basis: 100%; padding-bottom: 0.15rem; text-align: left; }
   .brand { flex: 1 1 auto; }
   .theme-toggle { width: 44px; padding: 0; }
   .theme-label { display: none; }
-  .process { gap: 0.5rem 1rem; }
-  .process span { display: none; }
+  .process { gap: 0.75rem 1rem; }
+  .process span { font-size: 0.8125rem; }
   .facts div { grid-template-columns: 1fr; }
   .stage { column-gap: 0.75rem; }
   .stage-actions > button { flex: 1 1 12rem; }
